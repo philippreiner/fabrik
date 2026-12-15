@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Codebase Audit
 
-Simplify the codebase. Ask: if we started over today with the same goal, what would we still keep? Think from first principles or similar solutions. Do not assume the current design is right. Complexity is fine where the problem is complex. Where the code is more complicated than the problem, cut there. Optimize the whole system, not one file or one test. Existing docs, decisions, and plans can be wrong; treat them as hints, not rules. Balance that we have foundations for future features but also bad past decision in the code. Explore broadly and use engineering judgment. 
+Simplify the codebase. Step back and ask: if we started over today with the same goal, what would we still keep? "Reduce this problem to its irreducible constraints and rebuild it from zero." "What would a principal architect immediately rewrite before even starting this?" "What higher-level abstraction would make this entire problem disappear?" Think from first principles or similar solutions. Do not assume the current design is right. Complexity is fine where the problem is complex. Where the code is more complicated than the problem, cut there. Optimize the whole system, not one file or one test. Existing docs, decisions, and plans can be wrong; treat them as hints, not rules. Balance that we have foundations for future features but also bad past decision in the code.
 
 Do not edit code; save the report only after user confirmation.
 
@@ -20,7 +20,9 @@ Do not edit code; save the report only after user confirmation.
 
 ## Exploring
 
-Use `explorer` agents for the map, at most three at once; for judging a large subsystem, brief `oracle` or a `codex` second opinion read-only. Preserve tokens and context. Workers do not spawn workers. They return observations, candidate cuts, and the code evidence behind their reasoning.
+Use `explorer` for the map, several at once. For judging a large subsystem, brief `oracle` read-only; it returns observations, candidate cuts, and the code evidence behind its reasoning.
+
+A dead-export tool (for example `knip --production --include exports`) lists exports only tests use: candidates for dead code or test seams, not findings.
 
 Treat worker conclusions as hypotheses. Read the decisive code yourself before including a finding. You own the reasoning and the final recommendations.
 
@@ -36,7 +38,7 @@ Use but do not limit yourself to these review dimensions:
 - Lifecycle: real states and transitions, boolean soup, impossible states, missing unhappy paths.
 - Permissions: server-enforced, tenant isolation, no scattered guards.
 - Consistency: same folder layout, file naming, and patterns for the same job. One way to fetch, mutate, check permissions, handle errors, build forms, and run workflows. Domain nouns for folders, no `utils`, `helpers`, `service`, `manager`.
-- Wrappers: functions that only call another function, layers without meaning, adapters and factories with one implementation.
+- Depth: each module should be deep, a simple interface hiding a lot of behavior. If deleting a module would only push its complexity back onto its callers, it earns its place; if nothing would be lost (functions that only call another function, layers without meaning, adapters and factories with one implementation), merge it away. Find concepts whose special cases, ordering rules, validation, or derived values leak into callers, and interfaces with more than one way to call them: parameters, flags, or options the module can work out itself, that every caller passes the same way, or that nobody reads. The cut moves every caller to the new shape and deletes the old path completely.
 - Speculative code: options, flags, parameters, generics for a future that is not here. YAGNI. Prefer the one-liner.
 - Over-defense: guards for states the model cannot produce, generic catches, errors turned into fake success, validation repeated at every layer.
 - Coupling: how many files move for one ordinary change. Hubs imported everywhere.

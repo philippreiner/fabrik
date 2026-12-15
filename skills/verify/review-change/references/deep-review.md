@@ -3,17 +3,20 @@
 For a finished feature, data model, permission, or durable-work change, or when
 asked: find what makes the change wrong or heavier than it needs to be. Every
 proposed fix leaves the system simpler or more correct than the complexity it
-adds. Run independently through the `codex` skill, you report only; in the main
+adds. Run independently as the `reviewer` agent, you report only; in the main
 loop, you fix what the findings call for.
 
 ## Read
 
 1. The brief: the outcome in the user's words, base ref, scope, plan.
 2. The diff against the base, then the owners it touches. `PRODUCT.md` for
-   intent and words, `AGENTS.md` for the invariants.
+   intent and words, `AGENTS.md` for the rules that always hold.
 3. State the change in one sentence and the model it introduces: entities,
    states, owners, and where each fact lives. A change you cannot state plainly
    is the first finding.
+4. Step back before the details. "Reduce this problem to its irreducible
+   constraints and rebuild it from zero." "What higher-level abstraction would
+   make this entire problem disappear?" Compare the change with that answer.
 
 ## Look for
 
@@ -56,8 +59,10 @@ every access question has an answer.
 
 ## Report
 
-Lead with the verdict in one sentence, then the one bold move a strong staff
-engineer would make, then a table ordered by score:
+Lead with the verdict in one sentence. Then answer two questions in a line
+each: "What would a principal architect immediately rewrite before even
+starting this?" and "Design the single test that breaks this design on day
+one." Then a table ordered by score:
 
 | #   | Finding | Where | Often | Bad | Score | Call |
 | --- | ------- | ----- | ----- | --- | ----- | ---- |

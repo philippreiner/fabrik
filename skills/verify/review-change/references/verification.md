@@ -13,12 +13,12 @@ Green lint, typecheck, and tests establish a baseline; they do not prove behavio
 - Update a test when the DOM shape changes on purpose. Do not preserve markup to keep a query alive.
 - If local configuration hides UI needed for review, enable the feature using an existing local mechanism, inspect it, and restore temporary changes. For flag changes, check both states. If setup is unavailable, report the visual check as blocked; component tests do not replace it.
 - Open the browser only for changed behavior, such as saving, navigation, or permissions, that reading the code cannot settle.
-- E2E runs only when the user asks; for a larger browser-flow change, name in the pull request whether a spec should cover it.
+- A changed, loosened, or deleted E2E assertion on a core journey or a permission changes a contract: raise it to the user before handover and name it in the pull request. A new core flow gets its spec in the same change.
 
-## Lint Warnings And Test Seams
+## Lint Findings And Test Seams
 
-- Diagnose a lint warning before restructuring production code. Never widen a production type, drop validation, or add a test-only override to authorization, permission, or persistence code so a fake fits.
-- Do not add module mocks of our own packages in new tests; prefer the seams below. Framework runtime that cannot execute under the test runner may be mocked.
+- Diagnose a lint finding before restructuring production code. Never widen a production type, drop validation, or add a test-only override to authorization, permission, or persistence code so a fake fits.
+- Do not add module mocks of our own packages in new tests; prefer the seams below. Framework runtime that cannot execute under the test runner may be mocked. Where a lint rule holds this (anti-slop's `no-module-mocking`), allow a new boundary in the rule's allowlist with a stated reason; never suppress per file.
 - Choose the fake by what the test depends on:
   - A decision (branching, parsing, mapping, classification): test it as a pure function. Extract it when it sits inline; that is a move, not a rewrite.
   - A collaborator the code already accepts as a parameter or deps object: pass a fake. Do not add a collaborator parameter to thin glue only so a test can run.

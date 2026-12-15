@@ -5,6 +5,7 @@
 - Let the backend own product data contracts. Frontend code consumes those contracts and exposes violations instead of hiding them with fallbacks.
 - Keep one source of truth for each shape and derive types from Zod when the schema exists.
 - Prefer `satisfies` over `as` and keep top-level signatures explicit when control flow branches.
+- A model fills every field of a tool's input: make each optional field nullable and treat `null` as absent, or the model invents a value.
 - Every producer must fill its type honestly. Split a narrower type when a producer cannot compute a field instead of padding with `0`, `null`, or `""`.
 - Boundary validation should produce the type internal consumers need. Repeated casts, parsing, or null checks for facts already guaranteed within that trust boundary indicate a contract to repair; retain checks at new boundaries and for mutable state.
 - Map stored rows to deliberate product types at the server boundary. Never return ORM row types from server functions or server routes.

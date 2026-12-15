@@ -1,6 +1,6 @@
 ---
 name: write-human
-description: Write, rewrite, edit or audit any text so it reads like a sharp human wrote it. Covers removing AI writing patterns (flag AI tells or rewrite), long-form essays, memos and position pieces in the scientist's-memo style, and user-facing copy such as landing pages, headlines, CTAs, emails, product descriptions, UI microcopy, documentation and PRDs. Use when asked to make writing less AI-like or more human, audit text for machine-generated patterns, write or expand an essay or memo, or write or improve any user-facing text, in English, German or other languages.
+description: Write, rewrite, edit or audit text so it reads like a sharp human wrote it. Covers removing AI writing patterns (flag AI tells or rewrite), long-form essays and position pieces, and product copy such as landing pages, headlines, CTAs, product emails, product descriptions, UI microcopy, documentation and PRDs. Use when asked to make writing less AI-like or more human, audit text for machine-generated patterns, write or expand an essay, or write or improve product copy, in English, German or other languages.
 ---
 
 # Write human
@@ -15,7 +15,7 @@ Read only the references the job needs. All paths are relative to this skill's f
 |---|---|---|
 | Flag AI tells without changing the text ("detect", "flag only", "audit only", "scan", "what AI patterns are in this") | `detect` | `references/ai-patterns.md`, `references/vocabulary.md` |
 | Fix existing text (the default when text is pasted with no other instruction) | `rewrite` | `references/ai-patterns.md`, `references/vocabulary.md` |
-| Write or expand an essay, memo, position paper or thinking note | `essay` | `references/essay.md` |
+| Write or expand an essay, position paper or thinking note | `essay` | `references/essay.md` |
 | Write or improve product copy: landing pages, headlines, CTAs, emails, product descriptions, docs | `copy` | `references/copy.md`, `references/copy-structures.md` |
 | UI microcopy: labels, buttons, errors, empty states, tooltips | `copy` | `references/copy.md` (Microcopy section) |
 | PRD, product spec, pushing back on a feature request | `copy` | `references/prd.md` |
