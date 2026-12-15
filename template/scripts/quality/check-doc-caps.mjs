@@ -5,17 +5,24 @@ import path from "node:path";
 import process from "node:process";
 
 // Shared context docs grew with every feature until they anchored agents to
-// past shapes. Line caps were met with longer lines, so caps count characters:
-// a pull request retires text before it adds text. Raise a cap only with the
-// user's agreement.
+// past shapes. A cap forces a pull request to retire a sentence before it adds
+// one. Caps count words: a line cap only makes lines longer.
+// Raise a cap only with the user's agreement.
 const CAPS = {
-  "AGENTS.md": 8_000,
-  "DESIGN.md": 4_500,
-  "PRODUCT.md": 8_000,
-  "docs/architecture.md": 36_000,
+  "PRODUCT.md": 1000,
+  "AGENTS.md": 950,
+  "DESIGN.md": 1000,
+  "docs/architecture.md": 1700,
+};
+// Every Markdown file directly in a directory, or each skill's SKILL.md.
+// A missing directory has nothing to cap.
+const DIRECTORY_CAPS = {
+  "docs/architecture": 1800,
+  "docs/runbooks": 2300,
+  "docs/development": 3700,
 };
 const SKILL_DIR = ".agents/skills";
-const SKILL_CAP = 12_000;
+const SKILL_CAP = 2000;
 // Skills installed from upstream (`skills-lock.json`) follow their source.
 const UPSTREAM_SKILLS = new Set(
   existsSync("skills-lock.json")
@@ -23,25 +30,36 @@ const UPSTREAM_SKILLS = new Set(
     : [],
 );
 
-function characters(file) {
-  return readFileSync(file, "utf8").trimEnd().length;
+function wordCount(file) {
+  return readFileSync(file, "utf8").split(/\s+/).filter(Boolean).length;
 }
 
 const limits = Object.entries(CAPS)
   .concat(
-    (existsSync(SKILL_DIR) ? readdirSync(SKILL_DIR) : [])
-      .filter((name) => !UPSTREAM_SKILLS.has(name))
-      .map((name) => path.join(SKILL_DIR, name, "SKILL.md"))
-      .filter((file) => existsSync(file))
-      .map((file) => [file, SKILL_CAP]),
+    Object.entries(DIRECTORY_CAPS).flatMap(([dir, cap]) =>
+      (existsSync(dir) ? readdirSync(dir) : [])
+        .filter((name) => name.endsWith(".md"))
+        .map((name) => [path.join(dir, name), cap]),
+    ),
+    (existsSync(SKILL_DIR)
+      ? readdirSync(SKILL_DIR, { withFileTypes: true })
+      : []
+    )
+      .filter((entry) => entry.isDirectory() && !UPSTREAM_SKILLS.has(entry.name))
+      .map((entry) => [
+        path.join(SKILL_DIR, entry.name, "SKILL.md"),
+        SKILL_CAP,
+      ]),
   )
-  .map(([file, cap]) => ({ file, cap, size: characters(file) }));
+  .filter(([file]) => existsSync(file));
 
-const failures = limits.filter(({ size, cap }) => size > cap);
+const failures = limits
+  .map(([file, cap]) => ({ file, cap, words: wordCount(file) }))
+  .filter(({ words, cap }) => words > cap);
 
-for (const { file, cap, size } of failures) {
+for (const { file, cap, words } of failures) {
   console.error(
-    `${file}: ${size} characters, cap ${cap}. Retire text before adding.`,
+    `${file}: ${words} words, cap ${cap}. Retire a sentence before adding one.`,
   );
 }
 

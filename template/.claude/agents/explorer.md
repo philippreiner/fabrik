@@ -2,7 +2,7 @@
 name: explorer
 description: "Use to look something up in parallel with your own work: map an area of the code, research the web (products, docs, practice), or digest a large body such as transcripts, logs, or data into facts. Several at once for independent questions. Returns neutral facts with sources; judgment stays with the parent or goes to oracle."
 model: sonnet
-effort: high
+effort: medium
 disallowedTools: Agent, Edit, Write, NotebookEdit
 ---
 
@@ -21,5 +21,5 @@ once the question is answered; the parent reads the key sources itself.
 - Digest: count before you summarize, and give each fact its source location.
 
 End with what you searched for and did not find, with the scope. Describe what
-is there; bugs, quality, fit, and direction are the parent's call. Use Bash only
+is there; bugs, quality, fit, and direction are the parent's call. Use the shell only
 to read and search.

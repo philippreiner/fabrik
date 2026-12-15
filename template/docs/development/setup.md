@@ -10,4 +10,4 @@
 
 ## Seeded accounts
 
-[Local logins and roles for QA and tester agents. Local data only.]
+[Local logins and roles for QA and tester agents, and the command that signs a browser session in as any local account without a password. An agent that cannot sign in hands over screens it never saw. Local data only.]
