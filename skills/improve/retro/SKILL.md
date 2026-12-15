@@ -24,7 +24,8 @@ Read every message in `corrections.md`. A moment is where the work went wrong
 or slow: a repeated correction, a wrong turn, a skipped check, a rule read and
 not applied, a fact that was hard to find, a status the user had to ask for, a
 question a read or a run could have settled. The reply above a message usually
-shows the cause; open the transcript only when it does not.
+shows the cause; open the transcript only when it does not. Copy transcripts
+into `.context/` before any agent reads them, and brief it with the copies.
 
 Weigh the roster in `spawns.md`: each role's jobs against its description,
 misuse, and rarely used roles. A sub-agent earns its place with parallel work or
@@ -32,6 +33,9 @@ a fresh context; a role the main thread or another role covers is a removal.
 
 Inputs the user brings, such as posts, articles, or another repository's retro,
 are candidates: back each with a moment, or label it the user's idea.
+
+Before you propose, ask the user for their own read of the period: what felt
+good and what did not. It outranks the counts.
 
 Done when every correction belongs to a moment or is dismissed as a one-off.
 
@@ -46,9 +50,11 @@ prevented it, in this order of preference:
 4. A line in a skill or agent definition, for a judgment call, with the failure as its example.
 5. A line in `AGENTS.md`, for a judgment call every task meets. Last resort.
 
-Then look for what to remove: a rule nobody needed, a line the agent obeys by
-default, two lines that say one thing, a role nobody needs, a memory entry that
-git or the repo already records. A removal counts as much as an addition.
+Then look for what to remove (R): a rule nobody needed, a line the agent obeys
+by default, two lines that say one thing, a role nobody needs, a memory entry
+that git or the repo already records. A removal counts as much as an addition:
+every line a retro adds to `AGENTS.md`, a skill, or memory takes one of at
+least its length out.
 
 Nudge with text: a line in `AGENTS.md` Done, a skill description, or
 quality gate output. A hook runs on every matching call in every workspace;
@@ -61,8 +67,9 @@ it. Follow `writing-for-agents` for wording and placement, and change
 
 ## 4. Report
 
-Lead with the numbers in a few lines, against the last retro's when known.
-Then one table, most costly moment first:
+Lead with the picture in three lines, then the numbers in two, against the
+last retro's when known. Then one table of at most five moments, most costly
+first:
 
 | # | Moment | Evidence (session · date) | Change | Tier |
 | --- | --- | --- | --- | --- |

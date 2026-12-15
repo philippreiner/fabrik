@@ -1,0 +1,67 @@
+{
+  "slug": "example",
+  "version": 1,
+  "title": "Example journey: a PM adds and uses a thing",
+  "verdictLine": "Setup works, but daily use hides what was spent. Two decisions are yours.",
+  "persona": "Maria, PM of a new project, manager role",
+  "frame": "Real app on the local worktree DB, 6 Dec 2026. Steps 1 to 2 set up on an empty project; step 3 is the daily check.",
+  "groups": [
+    { "id": "setup", "title": "Setup", "context": "Project Local Demo (empty), Maria, manager", "summary": "Setup works, but one item needs two sheets and has no import." },
+    { "id": "daily", "title": "Daily", "context": "Project S/4HANA Finance, Maria, manager", "summary": "The weekly check shows what may be spent, not what is spent." }
+  ],
+  "steps": [
+    {
+      "group": "setup",
+      "title": "Find the feature",
+      "scenario": "Maria opens her new project and wants to start.",
+      "sees": "Overview with two cards. Nothing about the feature.",
+      "image": "1-overview.png",
+      "sentence": "The budget is in Details, a tab I have never opened.",
+      "verdict": "fix",
+      "pattern": "No hidden step",
+      "known": "Jira and Monday put it beside Tasks",
+      "fixes": ["Add an empty-state card on Overview: \"No budget yet. Add a line\"."]
+    },
+    {
+      "group": "setup",
+      "title": "Add the first item",
+      "scenario": "She adds \"Cutover partner\" with 2.4M.",
+      "sees": "A sheet with Name and Amount. The item appears with a total.",
+      "image": "2-add.png",
+      "sentence": "I typed one fact and saw it right away.",
+      "verdict": "works"
+    },
+    {
+      "group": "daily",
+      "title": "The monthly check",
+      "scenario": "Her boss asks which projects are over.",
+      "sees": "A list with Budget only.",
+      "image": "3-list.png",
+      "sentence": "The list shows what I may spend, not which one is in trouble.",
+      "verdict": "first",
+      "moment": true,
+      "pattern": "Whole picture",
+      "known": "Every budget spreadsheet has an Actual column",
+      "fixes": ["Add a Variance column beside Budget, red when over.", "Show it by default once any project has a budget."]
+    }
+  ],
+  "top": [
+    { "title": "Show what was spent", "why": "The list shows budget and a guess, never overspend.", "steps": [3] },
+    { "title": "Make the feature findable", "why": "Nothing on Overview points to it.", "steps": [1] }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "question": "Should contributors see Forecast?",
+      "options": ["Yes, everything", "No, only their own lines"],
+      "pick": 2,
+      "steps": [3]
+    }
+  ],
+  "notCovered": [
+    { "what": "The Assistant answering \"how are we doing?\"", "why": "Starts model runs; needs your OK." }
+  ],
+  "dataChanged": [
+    { "what": "Added one line with 2.4M on Local Demo", "undo": "Details > History, Undo" }
+  ]
+}

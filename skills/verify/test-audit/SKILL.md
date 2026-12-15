@@ -96,7 +96,7 @@ not automatically deletable; the authoring gate still rejects new ones.
 
 Before judging a candidate, read the complete test and production owner, its
 entry point, callers, callees, sibling implementations, overlapping tests, CI
-routing, and relevant history. Read `AGENTS.md` and `docs/development/quality-loop.md` first.
+routing, and relevant history. Read `docs/development/quality-loop.md` first.
 When the test claims dependency-backed behavior, inspect the dependency source
 or types directly.
 
@@ -179,6 +179,8 @@ Never edit source or tests while Vitest is running in the checkout.
    `docs/development/quality-loop.md`.
 3. Report production and tooling lines separately from tests and test support
    (`git diff --numstat`).
+4. After final edits, push when the request covers it: CI runs the full gate
+   on the integrated change.
 
 Land one coherent PR at a time; after landing, refresh from `main` and rerun
 read-only discovery for the next high-confidence batch.

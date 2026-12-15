@@ -30,7 +30,7 @@ ownership, and lifecycle fit; generalize only for current requirements.
 
 - History on main is append-only; never squash or edit it there. Review the complete pending set as one deployment unit, including generated SQL and snapshots.
 - Verify fresh installation and the upgrade path for existing data.
-- Establish whether production has affected data before choosing compatibility, backfill, or rolling deployment. Persisted configuration changes need the same assessment, even without DDL. Replace unshipped contracts in place.
+- Establish whether production has affected data before choosing compatibility, backfill, or rolling deployment. Persisted configuration and the payloads of waiting jobs need the same assessment, even without DDL. Replace unshipped contracts in place.
 - Local checks do not authorize remote migration commands or prove a populated production migration is safe.
 
 ## Access Patterns
@@ -46,8 +46,8 @@ ownership, and lifecycle fit; generalize only for current requirements.
 
 The database owns product state; the workflow engine owns execution.
 
-- Put external I/O in steps. Starts and steps may repeat: use stable operation identities and idempotent effects, and account for an effect succeeding before its checkpoint is persisted. Recheck mutable authorization at the effect that depends on it.
-- A committed mutation followed by failed workflow creation needs recorded failure or retry intent where the product depends on completion.
+- Put external I/O in steps. Starts and steps may repeat, and a retried job handler runs from its first line: use stable operation identities and idempotent effects, and account for an effect succeeding before its checkpoint is persisted. Recheck mutable authorization at the effect that depends on it.
+- A command enqueues its background work in the transaction that commits the fact, where the queue allows it. Otherwise a committed mutation followed by a failed start needs recorded failure or retry intent where the product depends on completion.
 - Pass identifiers, versions, and non-sensitive decisions into durable execution. Resolve current credentials in steps and keep secrets and raw customer payloads out of persisted step results and telemetry.
 - Define terminal outcomes for denial, deletion, cancellation, exhausted retries, and missing targets. Fence claimed work with its generation wherever an old attempt could overwrite newer state. A runtime error must not leave product status indefinitely running.
 - Keep retryable provider errors distinct from permanent rejection. Bound external calls with timeouts and use durable sleeps for waits.

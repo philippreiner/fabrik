@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="conductor-embed-aspect" content="4:3">
+<title>{{TITLE}}</title>
+<style>
+ * { box-sizing: border-box; }
+ body { margin: 0 auto; padding: 28px 32px 120px; max-width: 1600px; line-height: 1.45; }
+ h1 { font-size: 26px; margin: 0 0 6px; }
+ h2 { font-size: 16px; margin: 28px 0 10px; }
+ .verdict { font-size: 17px; margin: 0 0 6px; max-width: 80ch; }
+ .lead { color: var(--muted-foreground); margin: 0 0 18px; max-width: 80ch; font-size: 13px; }
+ .tiles { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+ .tile { font: inherit; text-align: left; border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 16px; background: var(--card); color: var(--foreground); cursor: pointer; }
+ .tile b { font-size: 20px; display: block; }
+ .tile span { color: var(--muted-foreground); font-size: 12px; }
+ .tile.on { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+ .box { margin: 0; padding: 0; list-style: none; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+ .box > li { padding: 10px 14px; border-top: 1px solid var(--border); font-size: 13px; }
+ .box > li:first-child { border-top: 0; }
+ .box .t { font-weight: 600; font-size: 14px; }
+ .box .d { color: var(--muted-foreground); display: block; }
+ .box a { color: var(--primary); text-decoration: none; margin-right: 8px; white-space: nowrap; }
+ .opts { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
+ .opts label { cursor: pointer; }
+ .pickmark { color: var(--muted-foreground); font-size: 12px; }
+ table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+ th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted-foreground); padding: 8px 10px; position: sticky; top: 0; background: var(--background); z-index: 2; border-bottom: 1px solid var(--border); }
+ td { vertical-align: top; padding: 16px 10px; border-bottom: 1px solid var(--border); }
+ tr.group td { padding: 20px 10px 8px; font-weight: 600; font-size: 14px; background: var(--background); }
+ tr.group td span { font-weight: 400; color: var(--muted-foreground); font-size: 13px; margin-left: 8px; }
+ col.c1 { width: 44px; } col.c2 { width: 18%; } col.c3 { width: 44%; } col.c4 { width: auto; }
+ td.n span { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); font-weight: 600; font-size: 13px; }
+ tr.answered td.n span { background: var(--success); }
+ h3 { margin: 0 0 6px; font-size: 15px; }
+ .what p { margin: 0 0 8px; font-size: 13px; }
+ .sees { color: var(--muted-foreground); }
+ .sees b { color: var(--foreground); margin-right: 4px; }
+ td.shot img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius); cursor: zoom-in; display: block; }
+ .sentence { font-size: 14px; font-weight: 600; margin: 8px 0 6px; }
+ .meta { font-size: 12px; color: var(--muted-foreground); margin: 0 0 8px; }
+ .chip { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; }
+ .chip.works { background: color-mix(in oklab, var(--success) 18%, transparent); color: var(--success); }
+ .chip.polish { background: color-mix(in oklab, var(--info) 18%, transparent); color: var(--info); }
+ .chip.fix { background: color-mix(in oklab, var(--warning) 20%, transparent); color: var(--warning); }
+ .chip.moment { background: transparent; border: 1px solid var(--border); color: var(--muted-foreground); font-weight: 500; }
+ .gv { font-weight: 400; font-size: 13px; color: var(--muted-foreground); margin-top: 4px; max-width: 90ch; }
+ .bulk { display: flex; gap: 8px; margin: -6px 0 18px; }
+ .bulk button { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; }
+ .chip.first { background: color-mix(in oklab, var(--destructive) 18%, transparent); color: var(--destructive); }
+ .fixes { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13px; }
+ .fixes li { padding: 8px 0; border-top: 1px solid var(--border); }
+ .fixes .no { font-weight: 600; margin-right: 4px; }
+ .fixes .opts { margin-top: 4px; font-size: 12px; }
+ textarea { width: 100%; margin-top: 8px; font: inherit; font-size: 13px; padding: 8px; border: 1px solid var(--input); border-radius: var(--radius); background: var(--background); color: var(--foreground); resize: vertical; }
+ .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--border); padding: 10px 32px; display: flex; gap: 14px; align-items: center; z-index: 5; }
+ .bar button, #out button { font: inherit; font-size: 13px; padding: 6px 14px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--primary); color: var(--primary-foreground); cursor: pointer; }
+ .bar span { color: var(--muted-foreground); font-size: 13px; }
+ #out { position: fixed; inset: 0; background: color-mix(in oklab, var(--background) 94%, transparent); display: none; z-index: 10; padding: 40px; }
+ #out.open { display: block; }
+ #out textarea { height: calc(100% - 56px); margin: 0 0 10px; font-family: var(--font-mono); }
+ #lb { position: fixed; inset: 0; background: rgba(0,0,0,.82); display: none; z-index: 20; place-items: center; cursor: zoom-out; }
+ #lb.open { display: grid; }
+ #lb img { max-width: 96vw; max-height: 96vh; border-radius: 6px; }
+ .hide { display: none; }
+</style></head>
+<body>
+<h1>{{TITLE}}</h1>
+<p class="verdict">{{VERDICT}}</p>
+<p class="lead">{{PERSONA}} {{FRAME}}</p>
+<div class="tiles" id="tiles">{{TILES}}</div>
+<div class="bulk"><button id="do-first">Do all Fix first</button><button id="skip-polish">Skip all Polish</button></div>
+<h2>What to fix, in order</h2>
+<ol class="box">{{TOP}}</ol>
+{{DECISIONS}}
+{{NOTCOVERED}}
+<h2>The journey</h2>
+<table>
+<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+<thead><tr><th>#</th><th>Scenario</th><th>Screen</th><th>Verdict and your answer</th></tr></thead>
+<tbody>{{ROWS}}</tbody>
+</table>
+{{DATA}}
+<div class="bar"><button id="make">Collect my feedback</button><span id="count"></span></div>
+<div id="out"><textarea id="txt" readonly></textarea><button id="copy">Copy</button> <button id="close">Close</button> <span class="pickmark">Paste into the chat. Answers live only in this open page.</span></div>
+<div id="lb"><img alt=""></div>
+<script>
+const SLUG = {{SLUGJSON}};
+const rows = [...document.querySelectorAll('tbody tr[data-step]')];
+const groups = [...document.querySelectorAll('tbody tr.group')];
+const decisions = [...document.querySelectorAll('[data-decision]')];
+const TOTAL = document.querySelectorAll('.fixes li').length + decisions.length;
+const lines = () => {
+  const out = [];
+  rows.forEach(tr => {
+    const n = tr.dataset.step;
+    tr.querySelectorAll('.fixes li').forEach(li => {
+      const c = li.querySelector('input:checked');
+      if (c) out.push(li.dataset.fix + ' ' + c.value);
+    });
+    const note = tr.querySelector('textarea').value.trim();
+    if (note) out.push(n + ' note: ' + note.replace(/\s*\n\s*/g, ' / '));
+  });
+  decisions.forEach(el => {
+    const c = el.querySelector('input:checked');
+    if (c) out.push(el.dataset.decision + ' ' + c.value);
+  });
+  return out;
+};
+function refresh() {
+  let n = 0;
+  rows.forEach(tr => {
+    const a = tr.querySelector('input:checked') || tr.querySelector('textarea').value.trim();
+    tr.classList.toggle('answered', !!a);
+    n += tr.querySelectorAll('.fixes input:checked').length;
+  });
+  decisions.forEach(el => { if (el.querySelector('input:checked')) n++; });
+  document.getElementById('count').textContent = n + ' of ' + TOTAL + ' answered (fixes and decisions)';
+}
+const setAll = (verdict, value) => {
+  rows.filter(tr => tr.dataset.verdict === verdict).forEach(tr =>
+    tr.querySelectorAll('.fixes li').forEach(li => { li.querySelector('input[value="' + value + '"]').checked = true; }));
+  refresh();
+};
+document.getElementById('do-first').onclick = () => setAll('first', 'Do');
+document.getElementById('skip-polish').onclick = () => setAll('polish', 'Not now');
+document.addEventListener('input', refresh);
+refresh();
+document.getElementById('make').onclick = () => {
+  const t = document.getElementById('txt');
+  const body = lines();
+  t.value = 'Journey feedback: ' + SLUG + ' v{{VERSION}}\n' + (body.join('\n') || '(nothing answered yet)');
+  document.getElementById('out').classList.add('open');
+  t.focus(); t.select();
+};
+document.getElementById('copy').onclick = async (e) => {
+  const t = document.getElementById('txt');
+  t.select();
+  try { await navigator.clipboard.writeText(t.value); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select and copy'; }
+};
+document.getElementById('close').onclick = () => document.getElementById('out').classList.remove('open');
+const lb = document.getElementById('lb');
+document.querySelectorAll('img[data-full]').forEach(im => im.onclick = () => { lb.querySelector('img').src = im.src; lb.classList.add('open'); });
+lb.onclick = () => lb.classList.remove('open');
+document.querySelectorAll('#tiles .tile').forEach(b => b.onclick = () => {
+  const f = b.dataset.filter;
+  document.querySelectorAll('#tiles .tile').forEach(x => x.classList.toggle('on', x === b));
+  rows.forEach(tr => tr.classList.toggle('hide', f !== 'all' && (f === 'decide' ? !['fix', 'first'].includes(tr.dataset.verdict) : tr.dataset.verdict !== f)));
+  groups.forEach(g => {
+    const any = rows.some(tr => tr.dataset.group === g.dataset.group && !tr.classList.contains('hide'));
+    g.classList.toggle('hide', !any);
+  });
+});
+</script>
+</body></html>

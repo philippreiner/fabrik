@@ -1,6 +1,6 @@
 ---
 name: clarity
-description: Clear writing and review for smart, busy readers. Use when writing, structuring or reviewing high-level content (a slide, a deck, an exec message or update, sales and pitch material, website copy, a one-pager, a memo), when explaining a decision, change, or structure the user must decide or align on, or when asked to make something clearer, simpler, less technical, or "for execs". English and German.
+description: Clear writing and review for smart, busy decision makers. Use when writing, structuring or reviewing a slide, a deck, an exec message or update, sales and pitch material, or a one-pager, when explaining a decision, change, or structure the user must decide or align on, or when asked to make something clearer, simpler, less technical, or "for execs". English and German.
 ---
 
 # Clarity
@@ -9,7 +9,7 @@ Clarity means the reader gets the point and the next step at the lowest cognitiv
 
 Every reader asks three questions (Tsar): what changed, why it matters, what do you need from me. Answer them early, in that order. In a deck, the first slide carries the point and the ask, and the three answers may take the first two or three slides.
 
-This skill covers high-level content: slides and decks, exec messages and updates, sales and pitch material, website copy, one-pagers, memos. For long-form essays and personal voice, use the write-human skill.
+This skill covers high-level content: slides and decks, exec messages and updates, sales and pitch material, one-pagers. For essays, website and product copy, and personal voice, use the write-human skill.
 
 ## Thinking model
 

@@ -50,4 +50,4 @@ Keep these states separate:
 - Authenticate webhooks and inbound email, and deduplicate deliveries before durable effects. Bound declared and streamed request bytes before full buffering or expensive work.
 - For fetched user or provider URLs, allowlist the scheme and destination, handle redirects explicitly, and bound streamed response bytes.
 - Bind opaque cursors to their tenant, resource, and operation. Paginated filtering must fill the requested page without unbounded enumeration; use one stable unique order for sorting and continuation.
-- Provider calls inside workflows and retry loops need an abort timeout. Keep provider policy, error redaction, and retry interpretation in canonical adapters.
+- Provider calls inside job handlers and retry loops need an abort timeout. Keep provider policy, error redaction, and retry interpretation in canonical adapters.

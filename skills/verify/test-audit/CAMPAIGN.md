@@ -26,7 +26,7 @@ one lane.
 
 ## 3. Read-only ledger per lane
 
-Give each lane to its own read-only agent (`explorer`). The agent reads every assigned test
+Give each lane to its own `explorer` agent, briefed read-only. The agent reads every assigned test
 in full, including parameter tables. It also reads the production owners and
 their entry points, callers, history, and CI routing. Each test declaration
 goes into a written **ledger** with one mark. An `it.each` is one declaration
@@ -75,7 +75,7 @@ Done when every lane plan is applied and each lane's keepers pass.
 
 ## 6. Preservation review
 
-Before claiming completion, have an independent `codex` code review per
+Before claiming completion, have an independent `reviewer` agent per
 boundary group compare deleted coverage against the keepers. They look for
 contracts that lost their only proof. They also look for new assertions that
 cannot fail, such as a rejection row the production code never reaches. Expect

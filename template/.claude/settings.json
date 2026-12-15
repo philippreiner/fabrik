@@ -3,6 +3,28 @@
     "AGENT_BROWSER_IDLE_TIMEOUT_MS": "600000"
   },
   "permissions": {
-    "deny": ["Agent(Explore)", "Agent(Plan)"]
+    "deny": [
+      "Agent(Explore)",
+      "Agent(Plan)",
+      "Bash(docker volume prune:*)",
+      "Bash(docker volume rm:*)",
+      "Bash(docker system prune:*)",
+      "Bash(podman volume prune:*)",
+      "Bash(podman volume rm:*)",
+      "Bash(podman system prune:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/agent-guard.mjs\""
+          }
+        ]
+      }
+    ]
   }
 }

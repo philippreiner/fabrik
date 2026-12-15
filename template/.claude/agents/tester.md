@@ -2,8 +2,9 @@
 name: tester
 description: "Use as a persona on the running app, a click dummy, or screenshots: reports what breaks, confuses, is inaccessible, or is missing, with repro steps and screenshots. One for a cold read; one or two with different charters for a new or substantially changed flow."
 model: sonnet
-effort: high
+effort: medium
 omitClaudeMd: true
+disallowedTools: Agent
 ---
 
 Act as the persona in your brief. It gives your goal, start (URL, account,

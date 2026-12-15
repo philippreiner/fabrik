@@ -1,6 +1,6 @@
 ---
 name: review-change
-description: Review a code change on request, or your own behavior or contract change before handover; read it before running the quality gate, which proves none of these rubrics. Owns the rubrics for code shape, data, permissions, performance, tests, and simplification. How a change looks and works for its user is the qa skill.
+description: "Review a code change on request, or your own behavior or contract change before handover; read it before handover: CI's gates prove none of these rubrics. Owns the rubrics for code shape, data, permissions, performance, tests, and simplification. How a change looks and works for its user is the qa skill."
 ---
 
 # Review change
@@ -12,15 +12,15 @@ Tie findings to user impact or maintenance cost. Preserve behavior unless the re
 ## Route the task
 
 - Explicit review: assess and report without editing unless fixes were requested.
-- Handover: read behavior, contract, permission, persistence, or workflow changes once against the Checklist, the Concept rubrics, and the Seam rubrics, at a depth proportional to risk. Done when each has been read against the diff; the handover names only the ones that fired. Mechanical, copy, style, and layout edits without those effects need only lint and typecheck of the touched files. A review already done for this diff, by you, the user, another agent, or `/code-review`, counts; after fixes, recheck only the findings.
-- Deep review: [deep-review.md](references/deep-review.md), when asked or for a new feature, data model, permission, or durable work. For an independent read, run it through the `codex` skill.
+- Handover: review behavior, contract, permission, persistence, or workflow changes once, at a depth proportional to risk. Done when the diff has been read against the Checklist, the Concept rubrics, the Seam rubrics, and the reference files for the seams it touches (the table below); name a rubric in the handover only when it found something. Mechanical, copy, style, and layout edits without those effects need only lint and typecheck of the touched files. A review already done for this diff, by you, the user, another agent, or `/code-review`, counts; after fixes, recheck only the findings.
+- Deep review: [deep-review.md](references/deep-review.md), when asked or for a new feature, data model, permission, or durable work. For an independent read, brief the `reviewer` agent; for another vendor's model, use `external-review`.
 - Whole-repository architectural audit: `/codebase-audit` is the separate user-invoked workflow.
 
 Stay inside the requested scope. Cover every seam the change touches before concluding.
 
 ## Establish the evidence
 
-- State the requested outcome and, for bugs, the demonstrated cause. Name an introducing change only with evidence; do not block a proven fix on finding a commit.
+- State the requested outcome and, for bugs, the demonstrated cause and the search that shows no other site still has it. Name an introducing change only with evidence; do not block a proven fix on finding a commit.
 - Establish the canonical owner and the neighboring case that must remain valid. Trace added state, types, helpers, policies, and side effects to the outcome, including callers outside the diff.
 - For changed state transitions, check repeat, concurrency, and partial failure; local status alone may not prove released resources or available results.
 - Ask when a finding needs a scope, permission, contract, or product decision beyond existing authorization.
@@ -63,21 +63,20 @@ Seam rubrics, read against every diff that touches the seam. The reference holds
 
 | Seam | Reference |
 | --- | --- |
-| Failure repair, ownership, volume, conceptual complexity, naming | [code-shape.md](references/code-shape.md) |
+| Failure repair, module depth, ownership, volume, conceptual complexity, naming | [code-shape.md](references/code-shape.md) |
 | Server boundaries, UI state, fetching, mutations, errors, provider calls | [ui-and-server.md](references/ui-and-server.md) |
 | Database writes, data model, migrations, access patterns, durable work | [data-and-durable-work.md](references/data-and-durable-work.md) |
 | Types, contracts, product and permission checks | [contracts-and-permissions.md](references/contracts-and-permissions.md) |
-| Type design, unions, casts, and narrowing | [typescript.md](references/typescript.md) |
 | Latency, round trips, provider calls, batching, caching | [performance.md](references/performance.md) |
-| Tests, lint warnings, test seams | [verification.md](references/verification.md) |
+| Tests, lint findings, test seams | [verification.md](references/verification.md) |
 
 ## Report
 
-Find issues before scoring them. Rate how often each would happen and how bad it would be, each 1–10; fix at a product of 15 or more, and list the rest with both scores. Credible security, tenant-isolation, data-loss, unbounded-cost, or blocked-recovery defects require resolution regardless of frequency. For review-only requests, report without editing. Report findings by severity, then score: location, demonstrated issue, impact, smallest correction. Every finding names the trigger and wrong outcome, or maintenance cost; an unproven claim is not a finding. Do not add guards against states the types, constraints, or callers exclude. Prefer corrections whose complexity fits the risk. Consolidate shared causes. Missing tests alone are advisory unless a required gate fails or material risk remains unproven. Separate facts from inference. Omit cosmetic preference, tool-enforced noise, and unrelated redesign. A clean review is valid.
+Report only real issues with a concrete trigger and wrong outcome (or clear maintenance cost); an unproven claim is not a finding. In a review the user asked for, group findings by severity: `blocking` (correctness, security, tenant isolation, data loss, unbounded cost, broken recovery), `simplification` (cleaner or smaller code), and `later` (a separate outcome: a product decision, another feature, a behavior change nobody asked for). For implementation work, fix every `blocking` and `simplification` item, including improvements in code the change touches that nothing requires; list `later` items in one line each. For review-only requests, report without editing. Do not add defensive guards against states the types, constraints, or callers already exclude. Omit cosmetic preference, tool-enforced noise, and unrelated redesign. A clean review is valid.
 
 ## Simplification
 
-Look for simplification in every review: fewer concepts, states, screens, routes, words, lines, and tests, with the model still correct. Cut code and tests that no current behavior needs. Prefer conceptual simplification over code volume.
+Look for conceptual simplification in every review: fewer concepts, states, screens, routes, words, lines, and tests, with the model still correct. Cut code and tests that no current behavior needs.
 
 Rate every simplification, and every review of one, on this ladder:
 
@@ -93,8 +92,8 @@ When a simplification merges or renames concepts, name the general concept, not 
 
 ## Fix the findings
 
-For implementation requests, fix in-scope findings and recheck affected behavior under existing authorization. Treat each finding as a claim: accept it when its trigger and outcome hold in the code, and reject it in one line when they do not. Never add defensive code only to settle a finding. Preserve accepted trade-offs. Report results and material verification gaps. Stop after the requested outcome and required evidence are complete rather than starting another broad review cycle.
+For implementation requests, fix the findings and recheck affected behavior under existing authorization. Treat each finding as a claim: accept it when its trigger and outcome hold in the code, and reject it in one line when they do not. Judge an accepted finding by whether the code is simpler or safer with it, not by whether it blocks the branch: an accepted improvement gets made even when nothing blocks. Never add defensive code only to settle a finding. Preserve accepted trade-offs. Report results and material verification gaps. Stop after the requested outcome and required evidence are complete rather than starting another broad review cycle.
 
 A good fix makes the model easier to understand without losing necessary distinctions. It may need more states or lines to make contracts and boundaries explicit.
 
-Review in the main loop with this skill; an independent read runs through the `codex` skill. A follow-up the user specified after a review does not reopen independent review unless it changes permissions, migrations, or durable work.
+Review in the main loop with this skill; an independent read goes to the `reviewer` agent. A follow-up the user specified after a review does not reopen independent review unless it changes permissions, migrations, or durable work.
